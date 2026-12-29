@@ -46,3 +46,7 @@ P00 — Requirements Engineering (pending; not started).
 ## License
 
 [MIT](LICENSE)
+
+## Development candidate
+
+P00 decisions are recorded under [docs/requirements](docs/requirements/P00-12-DECISION-RECORD.md). The next engineering candidate is documented in [docs/engineering/P01-P08-CANDIDATE.md](docs/engineering/P01-P08-CANDIDATE.md). This is not a v1.0.0 release. With Node 26.15.1 installed, run `npm ci`, `npm run dev`, `npm run build`, and `npm test`. Use synthetic data only.
