@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fresh,money,addMoney} from '../src/domain.ts';
+import {csv,fromCsv,workbook,fromWorkbook} from '../src/files.ts';
+import ExcelJS from 'exceljs';
+const fixture=()=>{const b=fresh();b.categories=['Synthetic'];b.debts.push({id:'d',name:'Synthetic',date:'2026-01-01',principal:60000,rate:0,payment:20000});b.entries.push({id:'p',date:'2026-01-05',direction:'expense',amount:123456%10000,category:'Synthetic',note:'quoted, "text"',debt:'d',principal:3456,interest:0,fees:0});return b};
+test('AC-FR-DAT-001/002/003/004/009: linked identity and decimal round trips',async()=>{const b=fixture();assert.deepEqual(fromCsv(csv(b)),b);assert.deepEqual(await fromWorkbook(await workbook(b) as ArrayBuffer),b)});
+test('AC-FR-DAT-006: empty dataset has no fabricated opening or records',()=>{const b=fresh();assert.equal(b.opening,null);for(const k of ['entries','plans','debts','budgets','categories','scenarios'] as const)assert.deepEqual(b[k],[])});
+test('AC-FR-DAT-008: unsupported CSV version rejected',()=>{const b=fixture();const before=structuredClone(b);assert.throws(()=>fromCsv(csv(b).replace('version,"1"','version,"999"')),/Unsupported dataset/);assert.deepEqual(b,before)});
+test('AC-NFR-07: formula-like and HTML text stored as literal strings',async()=>{const b=fixture();b.categories.push('=1+1','+1','-1','@SUM(A1)','<script>alert(1)</script>');const bytes=await workbook(b);const w=new ExcelJS.Workbook();await w.xlsx.load(bytes);w.getWorksheet('categories')!.eachRow(row=>{assert.equal(typeof row.getCell(1).value,'string')});assert.deepEqual(await fromWorkbook(bytes as ArrayBuffer),b);assert.deepEqual(fromCsv(csv(b)),b)});
+test('AC-NFR-04: decimal addition in minor units',()=>{assert.equal(addMoney(money('0.10','USD'),money('0.20','USD')),30)});
