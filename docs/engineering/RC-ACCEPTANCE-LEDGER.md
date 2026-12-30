@@ -2,15 +2,17 @@
 
 Baseline: CONSOLIDATED-05 owner validation: 32 unit tests, 4 Chromium E2E, zero audit findings. RC1 owner validation (2026-12-29): 33 unit tests, 5 Chromium E2E, zero audit findings, forecast 268 ms. Evidence references below indicate coverage, not acceptance certification. No release authorization is implied.
 
+RC3 owner validation (2026-12-30, source commit 89df00b): 34 unit tests, 7 Chromium E2E, zero audit findings, forecast 219 ms on local Node 22.23.2. Pinned-runtime CI remains pending. Individual review distinguishes partial evidence from exact fixture acceptance.
+
 | Acceptance | Evidence reference | Status |
 |---|---|---|
-| AC-FR-EXP-001 | No individually verified evidence recorded | Open |
+| AC-FR-EXP-001 | smoke.spec.ts; persistence.spec.ts | Partial: income creation observed; exact January fixture not tested |
 | AC-FR-EXP-002 | No individually verified evidence recorded | Open |
 | AC-FR-EXP-003 | No individually verified evidence recorded | Open |
 | AC-FR-EXP-004 | No individually verified evidence recorded | Open |
 | AC-FR-EXP-005 | No individually verified evidence recorded | Open |
 | AC-FR-EXP-006 | No individually verified evidence recorded | Open |
-| AC-FR-EXP-007 | No individually verified evidence recorded | Open |
+| AC-FR-EXP-007 | smoke.spec.ts; persistence.spec.ts | Partial: custom income category created and selected |
 | AC-FR-EXP-008 | domain.test.ts | Partial evidence; review fixture |
 | AC-FR-EXP-009 | No individually verified evidence recorded | Deferred by D01 |
 | AC-FR-BUD-001 | No individually verified evidence recorded | Open |
@@ -43,22 +45,22 @@ Baseline: CONSOLIDATED-05 owner validation: 32 unit tests, 4 Chromium E2E, zero 
 | AC-FR-COC-003 | No individually verified evidence recorded | Open |
 | AC-FR-COC-004 | No individually verified evidence recorded | Open |
 | AC-FR-COC-005 | No individually verified evidence recorded | Open |
-| AC-FR-COC-006 | No individually verified evidence recorded | Open |
-| AC-FR-DAT-001 | No individually verified evidence recorded | Open |
+| AC-FR-COC-006 | smoke.spec.ts | Partial: new income reflected in cockpit; edit and forward cash not tested |
+| AC-FR-DAT-001 | persistence.spec.ts | Partial: workbook with one income reopened |
 | AC-FR-DAT-002 | domain.test.ts; persistence.spec.ts (passed) | Partial evidence; review fixture |
 | AC-FR-DAT-003 | No individually verified evidence recorded | Open |
 | AC-FR-DAT-004 | No individually verified evidence recorded | Open |
-| AC-FR-DAT-005 | persistence.spec.ts rejects malformed import; parser stops at first error | Partial; multi-error reporting missing |
+| AC-FR-DAT-005 | import-diagnostics.test.ts; persistence.spec.ts | Partial: combined date/ID diagnostics and preservation tested separately |
 | AC-FR-DAT-006 | No individually verified evidence recorded | Open |
-| AC-FR-DAT-007 | src/main.tsx confirm dialog | Gap: explicit save/discard/cancel missing |
+| AC-FR-DAT-007 | replacement.spec.ts | Local RC3 pass: save/discard/cancel replacement |
 | AC-FR-DAT-008 | No individually verified evidence recorded | Open |
 | AC-FR-DAT-009 | No individually verified evidence recorded | Open |
-| AC-FR-UI-001 | No individually verified evidence recorded | Open |
-| AC-FR-UI-002 | src/main.tsx translated labels; raw domain errors | Gap: incomplete error translation |
+| AC-FR-UI-001 | smoke.spec.ts | Partial: dark theme verified in one module |
+| AC-FR-UI-002 | smoke.spec.ts; replacement.spec.ts | Partial: Spanish heading and CSV header error verified; all modules/errors not covered |
 | AC-FR-UI-003 | No individually verified evidence recorded | Open |
 | AC-FR-UI-004 | No individually verified evidence recorded | Open |
 | AC-FR-UI-005 | No individually verified evidence recorded | Open |
-| AC-NFR-01 | No individually verified evidence recorded | Open |
+| AC-NFR-01 | smoke.spec.ts | Partial: no external requests during smoke flow; full import/export network test pending |
 | AC-NFR-02 | No individually verified evidence recorded | Open |
 | AC-NFR-03 | No individually verified evidence recorded | Open |
 | AC-NFR-04 | hardening.test.ts; domain.test.ts | Partial evidence; review fixture |
