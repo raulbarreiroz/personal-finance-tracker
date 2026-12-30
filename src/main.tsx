@@ -35,7 +35,7 @@ function App(){
  const editableOccurrences=occs.filter(o=>planIds.has(o.id));
  const latest=useRef(data);latest.current=data;
  const download=async(kind:'xlsx'|'csv')=>{try{const saved=data;const bytes=kind==='xlsx'?await workbook(data):csv(data);const u=URL.createObjectURL(new Blob([bytes as BlobPart],{type:kind==='xlsx'?'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet':'text/csv'}));const a=document.createElement('a');a.href=u;a.download='finance.'+kind;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);if(kind==='xlsx'&&latest.current===saved)setDirty(false);return latest.current===saved}catch(e){setError(localError(e));return false}};
- const open=async(file:File)=>{try{const original=data;if(file.size>20*1024*1024)throw Error('File too large');const next=file.name.toLowerCase().endsWith('.xlsx')?await fromWorkbook(await file.arrayBuffer()):await fromCsv(await file.text());if(dirty||latest.current!==original)setReplacement(next);else replaceData(next)}catch(e){setError(t('Import rejected: ','Importación rechazada: ')+localError(e))}};
+ const open=async(file:File)=>{try{const original=data;if(file.size>20*1024*1024)throw Error('File too large');const next=file.name.toLowerCase().endsWith('.xlsx')?await fromWorkbook(await file.arrayBuffer()):await fromCsv(await file.text());if(dirty||latest.current!==original)setReplacement(next);else replaceData(next)}catch(e){setError(t('Import rejected: ','Importación rechazada: ')+file.name+' — '+localError(e))}};
  const replaceData=(next:Dataset)=>{setData(next);setDirty(false);setEditing(null);setScenario('');setError('');setReplacement(null)};
  const snapshot=():Base=>{const {scenarios:_,...base}=data;return structuredClone(base)};
  const sc=data.scenarios.find(s=>s.id===scenario);
