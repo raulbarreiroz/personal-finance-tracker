@@ -1,11 +1,11 @@
 {
   "name": "personal-finance-tracker",
-  "version": "0.1.0",
+  "version": "1.0.0-rc.1",
   "description": "An open-source, privacy-first personal finance tracker for recording income and expenses, planning future commitments, managing debt and exploring financial scenarios without a database.",
   "scripts": {
     "test": "node --experimental-strip-types --test tests/*.test.ts",
     "dev": "vite",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/offline.mjs",
     "preview": "vite preview",
     "e2e": "playwright test"
   },
