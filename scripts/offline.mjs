@@ -1,6 +1,7 @@
 import {readdir,readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
-const files=['index.html',...(await readdir('dist/assets')).sort().map(n=>'assets/'+n)];
+await writeFile('dist/LICENSE',await readFile('LICENSE'));
+const files=['index.html','LICENSE',...(await readdir('dist/assets')).sort().map(n=>'assets/'+n)];
 const hash=createHash('sha256');
 for(const file of files) hash.update(await readFile('dist/'+file));
 hash.update(await readFile('scripts/offline.mjs'));
