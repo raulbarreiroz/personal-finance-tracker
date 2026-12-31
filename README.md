@@ -4,13 +4,14 @@ An open-source, privacy-first personal finance tracker for recording income and 
 
 ## Project status
 
-- **Stage:** Pre-P00 — conceptual scope only.
-- **Conceptual prototype:** v0.2 (not a software release).
-- **Implementation:** Not started. P00 — Requirements Engineering has not begun.
+- **Released:** [v1.0.0](https://github.com/raulbarreiroz/personal-finance-tracker/releases/tag/v1.0.0), 2026-12-31.
+- **Live application:** https://raulbarreiroz.github.io/personal-finance-tracker/
+- **Contributors and agents:** begin with [START.md](START.md).
+- **Current state and limitations:** [project state](docs/engineering/PROJECT-STATE.md) and [technical debt](docs/engineering/TECHNICAL-DEBT.md).
 
-## Confirmed conceptual scope
+## Implemented scope
 
-All five workflows are intended to coexist in one application, sharing a single financial data model and a consistent calculation engine.
+All five workflows coexist in one application, sharing a single financial data model and a consistent calculation engine.
 
 | Module | Purpose |
 | --- | --- |
@@ -29,7 +30,7 @@ All five workflows are intended to coexist in one application, sharing a single 
 - Local-first, privacy-first data handling: financial records are intended to remain on the user's device, without mandatory accounts or transmission to remote services.
 - Open-source distribution under the MIT license.
 
-## Conceptual financial behavior
+## Financial behavior
 
 Actual transactions, planned commitments and hypothetical scenarios should remain distinguishable. Forecasts should be recalculated when underlying assumptions change, and financed purchases and their repayments must not be double-counted as cash outflows. Forecasts are estimates, not guarantees.
 
@@ -43,6 +44,6 @@ Financial records live in memory until saved to a local Excel workbook. CSV is a
 
 [MIT](LICENSE)
 
-## Development candidate
+## Engineering documentation
 
-P00 decisions are recorded under [docs/requirements](docs/requirements/P00-12-DECISION-RECORD.md). The next engineering candidate is documented in [docs/engineering/P01-P08-CANDIDATE.md](docs/engineering/P01-P08-CANDIDATE.md). This is not a v1.0.0 release. With Node 26.15.1 installed, run `npm ci`, `npm run dev`, `npm run build`, and `npm test`. Use synthetic data only.
+See [requirements and decisions](docs/requirements/), [contribution guide](CONTRIBUTING.md), [changelog](CHANGELOG.md) and [release handoff](docs/engineering/handoffs/V1.0.0-HANDOFF.md). Use synthetic data only.
