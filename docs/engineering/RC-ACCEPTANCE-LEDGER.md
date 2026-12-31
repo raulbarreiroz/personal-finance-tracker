@@ -11,11 +11,11 @@ RC3 owner validation (2026-12-30, source commit 89df00b): 34 unit tests, 7 Chrom
 | AC-FR-EXP-003 | acceptance-ui-hardening.spec.ts | RC4 local test passed; exact acceptance scope review pending |
 | AC-FR-EXP-004 | acceptance-expense-budget.test.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
 | AC-FR-EXP-005 | acceptance-ui-hardening.spec.ts | RC4 local test passed; exact acceptance scope review pending |
-| AC-FR-EXP-006 | acceptance-ui-hardening.spec.ts | RC4 local test passed; exact acceptance scope review pending |
+| AC-FR-EXP-006 | acceptance-ui-hardening.spec.ts | Reviewed: cancel preserves row; confirm removes row; CI passed |
 | AC-FR-EXP-007 | acceptance-ui-hardening.spec.ts | RC4 local test passed; exact acceptance scope review pending |
 | AC-FR-EXP-008 | acceptance-expense-budget.test.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
 | AC-FR-EXP-009 | No individually verified evidence recorded | Deferred by D01 |
-| AC-FR-BUD-001 | acceptance-ui-hardening.spec.ts | RC4 local test passed; exact acceptance scope review pending |
+| AC-FR-BUD-001 | acceptance-ui-hardening.spec.ts | Reviewed: January allocation 100, February unaffected; CI passed |
 | AC-FR-BUD-002 | acceptance-expense-budget.test.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
 | AC-FR-BUD-003 | acceptance-ui-hardening.spec.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
 | AC-FR-BUD-004 | acceptance-expense-budget.test.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
@@ -46,15 +46,15 @@ RC3 owner validation (2026-12-30, source commit 89df00b): 34 unit tests, 7 Chrom
 | AC-FR-COC-004 | acceptance-hardening-02.spec.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
 | AC-FR-COC-005 | acceptance-hardening-02.spec.ts | RC4 local test passed; exact acceptance scope review pending |
 | AC-FR-COC-006 | acceptance-debt-simulator-cockpit.test.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
-| AC-FR-DAT-001 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
-| AC-FR-DAT-002 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
+| AC-FR-DAT-001 | acceptance-persistence-security.test.ts | Reviewed: valid workbook round trip preserves complete fixture; CI passed |
+| AC-FR-DAT-002 | acceptance-persistence-security.test.ts | Reviewed: workbook save/reopen deep equality; CI passed |
 | AC-FR-DAT-003 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
-| AC-FR-DAT-004 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
+| AC-FR-DAT-004 | acceptance-persistence-security.test.ts | Reviewed: quoted comma and decimal round trip; CI passed |
 | AC-FR-DAT-005 | acceptance-closure.spec.ts | Combined diagnostics and preservation test authored; local regression passed at 9270062 |
 | AC-FR-DAT-006 | acceptance-persistence-security.test.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
 | AC-FR-DAT-007 | replacement.spec.ts | Local RC3 pass: save/discard/cancel replacement |
 | AC-FR-DAT-008 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
-| AC-FR-DAT-009 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
+| AC-FR-DAT-009 | acceptance-persistence-security.test.ts | Reviewed: linked debt and entry identities preserved; CI passed |
 | AC-FR-UI-001 | acceptance-ui-hardening.spec.ts | RC4 fixture reviewed and passed; latest local regression passed at 9270062 |
 | AC-FR-UI-002 | acceptance-ui-hardening.spec.ts | RC4 local test passed; exact acceptance scope review pending |
 | AC-FR-UI-003 | acceptance-final-gate.spec.ts | RC4 local pass: locale change preserves actuals; stable identity review pending |
@@ -63,7 +63,7 @@ RC3 owner validation (2026-12-30, source commit 89df00b): 34 unit tests, 7 Chrom
 | AC-NFR-01 | acceptance-transversal.spec.ts | RC4 local test passed; exact acceptance scope review pending |
 | AC-NFR-02 | package.json; CI workflow; acceptance-transversal.spec.ts | Direct dependencies and local-only architecture inspected; clean runtime local regression passed at 9270062 |
 | AC-NFR-03 | acceptance-final-gate.spec.ts | RC4 local pass: fresh application requires no credentials |
-| AC-NFR-04 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
+| AC-NFR-04 | acceptance-persistence-security.test.ts | Reviewed: exact minor-unit decimal addition; repeat-operation coverage remains partial |
 | AC-NFR-05 | consolidated.test.ts | Local RC3 pass: repeated fixed fixture deep equality |
 | AC-NFR-06 | acceptance-closure.spec.ts | Prior workbook recovery test authored; local regression passed at 9270062 |
 | AC-NFR-07 | acceptance-persistence-security.test.ts | RC4 local test passed; exact acceptance scope review pending |
@@ -83,4 +83,7 @@ Release gate: resolve open criteria, validate exact commit using pinned CI runti
 Closure candidate 5ceb2a0: 53 unit and 20 E2E authored; CI run 52829137944 queued, no result. Prior RC4 evidence is not a pass for this candidate. Security scan limited to selected regex signatures in 48 listed changed paths; no comprehensive secret scanner or history audit executed.
 
 ## Closure validation
-Exact tested source: 9270062d13a7be2ff4ea9568375068fa65b5888b. Two independent owner runs on Node 22.23.2 passed build, 53 unit tests, 20 Chromium E2E, npm audit, service worker syntax and distribution LICENSE. Forecast 146 ms and 152 ms. Private evidence PFT-CLOSURE-20261230T202858Z.log and PFT-CLOSURE-20261230T203204Z.log. CI 52832759748 queued at last inspection. Pinned Node 26.15.1 and remaining acceptance scope are not certified. This documentation-only update does not change application or tests.
+Exact tested source: 9270062d13a7be2ff4ea9568375068fa65b5888b. Two independent owner runs on Node 22.23.2 passed build, 53 unit tests, 20 Chromium E2E, npm audit, service worker syntax and distribution LICENSE. Forecast 146 ms and 152 ms. Confirmed private evidence PFT-CLOSURE-20261230T203204Z.log; earlier run filename not independently verified. CI 52832759748 queued at last inspection. Pinned Node 26.15.1 and remaining acceptance scope are not certified. This documentation-only update does not change application or tests.
+
+## RC4 official CI and targeted review — 2026-12-31
+Run 52834680638 at 1f430a909efab858e28390484e807d14c9225119 completed successfully: setup-node, install, build, unit, audit and Chromium E2E steps passed. Exact version log not independently inspected. Reviewed UI and persistence test sources at this SHA. Remaining partial criteria are not waived: category-only correction, exact amount correction, direction-specific category, two-record CSV export, aggregate payoff, complete localization, keyboard-only use cases, component contrast, offline editing, full diagnostics, secret history and paid/planned semantics. No release certification yet.
