@@ -1,0 +1,6 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {fresh,amortization,forecast} from '../src/domain.ts';
+function fixture(){const b=fresh();b.opening={date:'2026-01-01',amount:500};const d={id:'d',name:'Debt',date:'2026-01-01',principal:150,rate:0,payment:100};b.debts.push(d);return {b,d};}
+test('irregular zero-interest schedule uses explicit amounts and skips empty months',()=>{const {b,d}=fixture();for(const [id,date,amount] of [['p','2026-01-05',50],['q','2026-03-05',100]] as const)b.plans.push({id,date,amount,direction:'expense',category:'Debt',monthly:false,end:'',cancelled:[],debt:'d'});const a=amortization(b,d,'2026-01',3);assert.deepEqual(a.rows.map(r=>r.closing),[100,100,0]);assert.equal(a.date,'2026-03');assert.deepEqual(forecast(b,'2026-01',3).map(r=>r.cash),[450,450,350]);});
+test('matched partial payment and scheduled residual reconcile principal',()=>{const {b,d}=fixture();b.plans.push({id:'p',date:'2026-01-05',amount:100,direction:'expense',category:'Debt',monthly:false,end:'',cancelled:[],debt:'d'});b.entries.push({id:'e',date:'2026-01-05',amount:40,direction:'expense',category:'Debt',note:'',debt:'d',match:'p@2026-01-05',principal:40,interest:0,fees:0});const a=amortization(b,d,'2026-01',1);assert.equal(a.rows[0].closing,50);assert.equal(forecast(b,'2026-01',1)[0].cash,400);});

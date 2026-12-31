@@ -24,7 +24,7 @@ All five workflows are intended to coexist in one application, sharing a single 
 
 - Light and dark appearance modes across all modules.
 - English and Spanish user interfaces, with a design that can accommodate additional languages later.
-- Local file-based persistence using Excel (.xlsx) and CSV; the exact file schema and workflows will be defined later.
+- Local file-based persistence using Excel (.xlsx) and CSV; Excel workbooks preserve the complete dataset; CSV exchanges records.
 - No database required.
 - Local-first, privacy-first data handling: financial records are intended to remain on the user's device, without mandatory accounts or transmission to remote services.
 - Open-source distribution under the MIT license.
@@ -33,16 +33,16 @@ All five workflows are intended to coexist in one application, sharing a single 
 
 Actual transactions, planned commitments and hypothetical scenarios should remain distinguishable. Forecasts should be recalculated when underlying assumptions change, and financed purchases and their repayments must not be double-counted as cash outflows. Forecasts are estimates, not guarantees.
 
-## Repository boundaries
+## Running locally
 
-This repository currently contains documentation and initial repository configuration only. It does not contain an implementation, personal financial records, credentials or private workbooks. Do not commit actual financial data or secrets. Use synthetic examples if examples are added later.
+Install the Node version in `.nvmrc`, then run `npm ci` and `npm run dev`. Run `npm run build`, `npm test`, and `npm run e2e` (after `npx playwright install chromium`) to validate the candidate.
 
-The architecture, detailed requirements, file formats, calculation rules, acceptance criteria and implementation roadmap are intentionally deferred to subsequent engineering phases. No technical stack has been finalized.
-
-## Next phase
-
-P00 — Requirements Engineering (pending; not started).
+Financial records live in memory until saved to a local Excel workbook. CSV is an exchange format. Files are not encrypted; keep backups and never commit real financial records. Offline reload requires a successful initial load and service worker installation.
 
 ## License
 
 [MIT](LICENSE)
+
+## Development candidate
+
+P00 decisions are recorded under [docs/requirements](docs/requirements/P00-12-DECISION-RECORD.md). The next engineering candidate is documented in [docs/engineering/P01-P08-CANDIDATE.md](docs/engineering/P01-P08-CANDIDATE.md). This is not a v1.0.0 release. With Node 26.15.1 installed, run `npm ci`, `npm run dev`, `npm run build`, and `npm test`. Use synthetic data only.

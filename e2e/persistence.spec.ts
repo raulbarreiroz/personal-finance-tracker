@@ -1,0 +1,26 @@
+import {readFile} from 'node:fs/promises';
+import {test,expect} from '@playwright/test';
+test('save workbook, reset, reopen and reject malformed import without replacing records',async({page})=>{
+ await page.goto('/');
+ await page.getByRole('button',{name:'Expense Tracker'}).click();
+ await page.getByRole('textbox',{name:'Name',exact:true}).fill('Salary');
+ await page.getByRole('button',{name:'Add category'}).click();
+ const form=page.locator('form').filter({has:page.getByRole('button',{name:'Save transaction'})});
+ await form.getByLabel('Category').selectOption('Salary');
+ await form.getByLabel('Amount').fill('42.50');
+ await form.getByRole('button',{name:'Save transaction'}).click();
+ await expect(page.getByText('+$42.50')).toBeVisible();
+ const pending=page.waitForEvent('download');
+ await page.getByRole('button',{name:'Save Excel'}).click();
+ const download=await pending;
+ const path=await download.path();
+ expect(path).not.toBeNull();
+ await expect(page.getByRole('status')).toContainText('No unsaved changes');
+ await page.getByRole('button',{name:'New',exact:true}).click();
+ await expect(page.getByText('+$42.50')).toHaveCount(0);
+ await page.locator('input[type=file]').setInputFiles({name:'finance.xlsx',mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',buffer:await readFile(path!)});
+ await expect(page.getByText('+$42.50')).toBeVisible();
+ await page.locator('input[type=file]').setInputFiles({name:'invalid.csv',mimeType:'text/csv',buffer:Buffer.from('invalid')});
+ await expect(page.getByRole('alert')).toContainText('Import rejected');
+ await expect(page.getByText('+$42.50')).toBeVisible();
+});
